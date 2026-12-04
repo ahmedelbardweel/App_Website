@@ -655,7 +655,7 @@ html[lang='en'] .brand-name {
 .hero-marquee-track {
     display: flex;
     width: max-content;
-    animation: hero-marquee-scroll 48s linear 2.2s infinite;
+    animation: hero-marquee-scroll 42s linear 0.8s infinite;
 }
 
 .hero-marquee:hover .hero-marquee-track {
@@ -680,14 +680,14 @@ html[lang='en'] .brand-name {
 }
 
 .iphone-frame {
-    height: clamp(275px, 47svh, 405px);
-    width: auto;
-    aspect-ratio: 504 / 1024;
+    --phone-h: clamp(275px, 47svh, 405px);
+    height: var(--phone-h);
+    width: calc(var(--phone-h) * 0.4922);
+    flex: 0 0 calc(var(--phone-h) * 0.4922);
     padding: clamp(5px, 0.7svh, 8px);
     border-radius: clamp(26px, 3.6svh, 38px);
     background: #0c0c0d;
     border: 2px solid #8a8a8e;
-    flex-shrink: 0;
     transition: transform var(--t-fast) var(--ease);
 }
 
@@ -2462,6 +2462,10 @@ th {
         gap: 28px;
     }
 
+    .hero-marquee-track {
+        animation-duration: 28s;
+    }
+
     .hero-marquee-group {
         gap: 14px;
         padding-right: 14px;
@@ -2469,7 +2473,8 @@ th {
 
     .iphone-frame {
         height: 310px;
-        width: auto;
+        width: 153px;
+        flex: 0 0 153px;
         padding: 6px;
         border-radius: 28px;
     }
