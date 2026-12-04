@@ -2457,9 +2457,38 @@ th {
         padding-inline: 14px;
     }
 
+    .appbar-in {
+        height: 56px;
+    }
+
     .ds-hero {
-        padding: 28px 0 40px;
-        gap: 28px;
+        min-height: calc(100svh - 56px);
+        justify-content: space-evenly;
+        padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
+        gap: clamp(10px, 1.8svh, 16px);
+    }
+
+    .hero-center h1 {
+        font-size: clamp(1.38rem, 5.4vw, 1.75rem);
+        line-height: 1.24;
+    }
+
+    .hero-lead {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .hero-stores {
+        margin-top: 10px;
+        gap: 10px;
+        flex-wrap: nowrap;
+    }
+
+    .hero-stores .store-pill {
+        min-height: 46px;
+        padding: 6px 15px;
+        gap: 9px;
+        white-space: nowrap;
     }
 
     .hero-marquee-track {
@@ -2467,20 +2496,21 @@ th {
     }
 
     .hero-marquee-group {
-        gap: 14px;
-        padding-right: 14px;
+        gap: 12px;
+        padding-right: 12px;
     }
 
     .iphone-frame {
-        height: 310px;
-        width: 153px;
-        flex: 0 0 153px;
-        padding: 6px;
-        border-radius: 28px;
+        --phone-h: clamp(200px, 36svh, 280px);
+        height: var(--phone-h);
+        width: calc(var(--phone-h) * 0.4922);
+        flex: 0 0 calc(var(--phone-h) * 0.4922);
+        padding: 5px;
+        border-radius: 24px;
     }
 
     .iphone-screen {
-        border-radius: 22px;
+        border-radius: 19px;
     }
 
     .ds-section {
