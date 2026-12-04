@@ -1,16 +1,47 @@
 @php
     $isEn = app()->getLocale() === 'en';
     $brandName = $content['brand']['name'] ?? ($isEn ? 'Wasla' : 'وصلة');
+    $metaDescription = $content['hero']['description'] ?? ($isEn ? 'Download the Wasla app to explore local fashion shops and preview outfits virtually.' : 'تطبيق أزياء متكامل يجمع المتاجر المحلية والتجربة الافتراضية على هاتفك.');
+    $ogImage = asset('images/logo-men-light.png');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $isEn ? 'en' : 'ar' }}" dir="{{ $isEn ? 'ltr' : 'rtl' }}" data-theme="light" data-brand="men">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#3B82F6">
+    <meta name="theme-color" content="#2563EB">
     <title>@yield('title', $brandName)</title>
-    <meta name="description" content="{{ $content['hero']['description'] ?? ($isEn ? 'Download the Wasla app to explore local fashion shops and preview outfits virtually.' : 'تطبيق أزياء متكامل يجمع المتاجر المحلية والتجربة الافتراضية على هاتفك.') }}">
+    <meta name="description" content="{{ $metaDescription }}">
+    <meta name="robots" content="index,follow">
+    <link rel="canonical" href="{{ url()->current() }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="{{ $brandName }}">
+    <meta property="og:title" content="@yield('title', $brandName)">
+    <meta property="og:description" content="{{ $metaDescription }}">
+    <meta property="og:url" content="{{ url()->current() }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta property="og:locale" content="{{ $isEn ? 'en_US' : 'ar_AR' }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', $brandName)">
+    <meta name="twitter:description" content="{{ $metaDescription }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
     <link rel="icon" id="app-favicon" href="{{ asset('images/logo-men-light.png') }}" data-men-icon="{{ asset('images/logo-men-light.png') }}" data-women-icon="{{ asset('images/logo-women-light.png') }}" type="image/png">
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'SoftwareApplication',
+            'name' => $brandName,
+            'applicationCategory' => 'ShoppingApplication',
+            'operatingSystem' => 'iOS, Android',
+            'description' => $metaDescription,
+            'url' => url('/'),
+            'offers' => [
+                '@type' => 'Offer',
+                'price' => '0',
+                'priceCurrency' => 'USD',
+            ],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) !!}
+    </script>
     <script>
         try {
             const t = localStorage.getItem('wasla-theme');
@@ -100,14 +131,14 @@
     <div class="container">
         <div class="footer-grid">
             <div class="footer-brand-col">
-                <a class="appbar-brand" href="{{ route('home') }}">
-                    <img class="wasla-logo-img" src="{{ asset('images/logo-white.png') }}" alt="" width="38" height="29">
+                <a class="appbar-brand" href="{{ route('home') }}" aria-label="{{ $brandName }} — {{ $isEn ? 'Home' : 'الصفحة الرئيسية' }}">
+                    <img class="wasla-logo-img" src="{{ asset('images/logo-white.png') }}" alt="" width="38" height="29" loading="lazy">
                     <span class="brand-name">{{ $brandName }}</span>
                 </a>
                 <p class="footer-about">{{ $content['footer']['description'] ?? ($isEn ? 'A complete fashion shopping app bringing local stores and virtual try-on together in one clean mobile experience.' : 'تطبيق أزياء متكامل يجمع المتاجر المحلية والتجربة الافتراضية في تجربة عربية منظّمة وموثوقة على هاتفك.') }}</p>
             </div>
             <div>
-                <h4>{{ $isEn ? 'App' : 'التطبيق' }}</h4>
+                <h2 class="footer-heading">{{ $isEn ? 'App' : 'التطبيق' }}</h2>
                 <ul>
                     <li><a href="{{ route('home') }}#download">{{ $isEn ? 'Download App' : 'تحميل التطبيق' }}</a></li>
                     <li><a href="{{ route('home') }}#steps">{{ $isEn ? 'How It Works' : 'آلية العمل' }}</a></li>
@@ -116,7 +147,7 @@
                 </ul>
             </div>
             <div>
-                <h4>{{ $isEn ? 'Technical Support' : 'الدعم الفني' }}</h4>
+                <h2 class="footer-heading">{{ $isEn ? 'Technical Support' : 'الدعم الفني' }}</h2>
                 @php
                     $supportEmail = $content['support']['email'] ?? config('landing.support.email');
                     $supportWhatsapp = $content['support']['whatsapp'] ?? config('landing.support.whatsapp');

@@ -23,9 +23,9 @@
     --surface-subtle: #f8f8f8;
     --text: #111111;
     --text-secondary: #4a4a4a;
-    --text-muted: #8a8a8a;
+    --text-muted: #666666;
     --icon: #111111;
-    --icon-muted: #8a8a8a;
+    --icon-muted: #666666;
     --border: #e9e9e9;
     --border-strong: #d6d6d6;
     --divider: #e9e9e9;
@@ -41,7 +41,8 @@
 
     /* Default Brand: Men Light */
     --primary: #3b82f6;
-    --primary-dark: #2563eb;
+    --primary-btn: #2563eb;
+    --primary-dark: #1d4ed8;
     --primary-soft: #eff6ff;
     --primary-border: #bfdbfe;
     --on-primary: #ffffff;
@@ -77,7 +78,8 @@
 [data-theme='light'][data-brand='women'],
 :root[data-brand='women']:not([data-theme='dark']) {
     --primary: #f06292;
-    --primary-dark: #ec407a;
+    --primary-btn: #d81b60;
+    --primary-dark: #c2185b;
     --primary-soft: #fff0f6;
     --primary-border: #f8bbd0;
     --on-primary: #ffffff;
@@ -92,9 +94,9 @@
     --surface-subtle: #0a0a0a;
     --text: #ffffff;
     --text-secondary: #d4d4d4;
-    --text-muted: #8e8e8e;
+    --text-muted: #9e9e9e;
     --icon: #ffffff;
-    --icon-muted: #8e8e8e;
+    --icon-muted: #9e9e9e;
     --border: #262626;
     --border-strong: #383838;
     --divider: #222222;
@@ -109,6 +111,7 @@
 
     /* Men Dark */
     --primary: #60a5fa;
+    --primary-btn: #2563eb;
     --primary-dark: #93c5fd;
     --primary-soft: #172844;
     --primary-border: #383838;
@@ -119,6 +122,7 @@
 /* Women Dark */
 [data-theme='dark'][data-brand='women'] {
     --primary: #f48fb1;
+    --primary-btn: #d81b60;
     --primary-dark: #f8bbd0;
     --primary-soft: #3a1a2b;
     --primary-border: #383838;
@@ -495,7 +499,7 @@ html[lang='en'] .brand-name {
 
 .ds-btn--primary,
 .button--primary {
-    background: var(--primary);
+    background: var(--primary-btn);
     color: var(--on-primary);
 }
 
@@ -1046,9 +1050,9 @@ html[lang='en'] .brand-name {
     font-weight: 700;
 }
 
-/* Footer (Exact Design System primary token across all 4 modes) */
+/* Footer (WCAG AA contrast solid primary across all 4 modes) */
 .site-footer {
-    background: var(--primary);
+    background: var(--primary-btn);
     color: var(--on-primary);
     border-top: 1px solid var(--primary-border);
     padding: 48px 0 28px;
@@ -1076,7 +1080,8 @@ html[lang='en'] .brand-name {
     line-height: 1.6;
 }
 
-.site-footer h4 {
+.site-footer h4,
+.site-footer .footer-heading {
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 12px;

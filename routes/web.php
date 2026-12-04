@@ -21,6 +21,18 @@ Route::post('/download/{platform}', [LandingController::class, 'download'])->mid
 Route::get('/privacy', function (\App\Services\LandingContent $content): \Illuminate\View\View {
     return view('privacy', ['content' => $content->get()]);
 })->name('privacy');
+Route::get('/sitemap.xml', function () {
+    $urls = [
+        ['loc' => url('/'), 'priority' => '1.0'],
+        ['loc' => route('privacy'), 'priority' => '0.5'],
+    ];
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>'
+        .'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        .collect($urls)->map(fn (array $item) => '<url><loc>'.e($item['loc']).'</loc><priority>'.$item['priority'].'</priority></url>')->implode('')
+        .'</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=utf-8']);
+})->name('sitemap');
 Route::get('/admin/login', [AdminAuthController::class, 'create'])->name('login');
 Route::post('/admin/login', [AdminAuthController::class, 'store'])->middleware('throttle:15,1')->name('login.store');
 Route::get('/admin/login/google', [AdminAuthController::class, 'redirectToGoogle'])->name('login.google');

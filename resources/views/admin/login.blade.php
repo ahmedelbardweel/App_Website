@@ -7,7 +7,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ $isEn ? 'Sign in to the Wasla admin portal to manage website content, support contact details, and analytics.' : 'تسجيل الدخول إلى لوحة إدارة وصلة للتحكم بمحتوى الموقع وبيانات الدعم الفني والإحصائيات.' }}">
     <meta name="robots" content="noindex,nofollow">
+    <link rel="canonical" href="{{ route('login') }}">
     <title>{{ $isEn ? 'Admin Login — Wasla' : 'تسجيل الدخول — وصلة' }}</title>
     <link rel="icon" id="app-favicon" href="{{ asset('images/logo-men-light.png') }}" data-men-icon="{{ asset('images/logo-men-light.png') }}" data-women-icon="{{ asset('images/logo-women-light.png') }}" type="image/png">
     <script>
@@ -22,7 +24,7 @@
 </head>
 <body class="login-body">
     <header class="login-header">
-        <a class="appbar-brand" href="{{ route('home') }}">
+        <a class="appbar-brand" href="{{ route('home') }}" aria-label="{{ $brandName }} — {{ $isEn ? 'Home' : 'الصفحة الرئيسية' }}">
             <img
                 class="wasla-logo-img"
                 src="{{ asset('images/logo-men-light.png') }}"
@@ -79,6 +81,8 @@
         </a>
     </main>
 
-    <p class="login-footer">© {{ date('Y') }} {{ $brandName }}</p>
+    <footer class="login-footer">
+        <p>© {{ date('Y') }} {{ $brandName }}</p>
+    </footer>
 </body>
 </html>

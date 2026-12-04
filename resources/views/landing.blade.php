@@ -43,7 +43,13 @@
                                     alt="{{ $pass === 0 ? ($isEn ? 'Wasla — '.$screen['en'] : 'تطبيق وصلة — '.$screen['ar']) : '' }}"
                                     width="720"
                                     height="1562"
-                                    loading="eager"
+                                    @if($pass === 0 && $loop->index < 5)
+                                        loading="eager"
+                                        fetchpriority="high"
+                                    @else
+                                        loading="lazy"
+                                    @endif
+                                    decoding="async"
                                 >
                             </div>
                         </div>
