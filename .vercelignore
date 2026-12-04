@@ -1,0 +1,12 @@
+/vendor
+/node_modules
+/tests
+/.git
+/.agents
+/.claude
+.env
+.env.*
+!.env.example
+/storage/*.key
+/storage/logs/*.log
+/storage/app/private/admin-credentials.txt
