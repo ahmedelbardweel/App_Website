@@ -1,0 +1,159 @@
+@extends('layouts.site')
+@section('content')
+@php
+    $isEn = app()->getLocale() === 'en';
+    $appScreens = [
+        ['id' => '01', 'ar' => 'شاشة البداية', 'en' => 'Splash Screen'],
+        ['id' => '02', 'ar' => 'الرئيسية', 'en' => 'Home'],
+        ['id' => '03', 'ar' => 'المنتجات', 'en' => 'Products'],
+        ['id' => '04', 'ar' => 'العروض', 'en' => 'Offers'],
+        ['id' => '05', 'ar' => 'تفاصيل المنتج', 'en' => 'Product Details'],
+        ['id' => '06', 'ar' => 'خيارات المقاس واللون', 'en' => 'Size & Color Options'],
+        ['id' => '07', 'ar' => 'سلة المشتريات', 'en' => 'Shopping Cart'],
+        ['id' => '08', 'ar' => 'إتمام الطلب', 'en' => 'Checkout'],
+        ['id' => '09', 'ar' => 'طلباتي', 'en' => 'My Orders'],
+        ['id' => '10', 'ar' => 'تتبّع الطلب', 'en' => 'Order Tracking'],
+        ['id' => '11', 'ar' => 'الإشعارات', 'en' => 'Notifications'],
+    ];
+@endphp
+
+<!-- 1. Hero (Full 100% Height: Headline Top, Gliding iPhones Middle, Copy & Store Buttons Bottom) -->
+<section class="ds-hero" id="download">
+    <div class="container">
+        <div class="hero-center hero-head">
+            <h1>
+                {{ $content['hero']['title'] }}
+                <span class="text-primary">{{ $content['hero']['highlight'] }}</span>
+            </h1>
+        </div>
+    </div>
+
+    <div class="hero-marquee" aria-label="{{ $isEn ? 'Wasla app screens' : 'شاشات تطبيق وصلة' }}">
+        <div class="hero-marquee-track">
+            @for($pass = 0; $pass < 2; $pass++)
+                <div class="hero-marquee-group" @if($pass === 1) aria-hidden="true" @endif>
+                    @foreach($appScreens as $screen)
+                        <div class="iphone-frame">
+                            <div class="iphone-screen">
+                                <span class="dynamic-island" aria-hidden="true"></span>
+                                <img
+                                    src="{{ asset('images/screens/men/'.$screen['id'].'.webp') }}"
+                                    data-men-src="{{ asset('images/screens/men/'.$screen['id'].'.webp') }}"
+                                    data-women-src="{{ asset('images/screens/women/'.$screen['id'].'.webp') }}"
+                                    alt="{{ $pass === 0 ? ($isEn ? 'Wasla — '.$screen['en'] : 'تطبيق وصلة — '.$screen['ar']) : '' }}"
+                                    width="720"
+                                    height="1562"
+                                    loading="eager"
+                                >
+                            </div>
+                        </div>
+                    @endforeach
+                </div>
+            @endfor
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="hero-center">
+            <p class="hero-lead">{{ $content['hero']['description'] }}</p>
+
+            <div class="store-row hero-stores">
+                @if(! empty($content['downloads']['apple_url']))
+                    <form method="POST" action="{{ route('download', 'apple') }}">@csrf
+                        <button type="submit" class="store-pill">
+                            <x-icon name="apple" variant="brand" size="22" />
+                            <b>App Store</b>
+                        </button>
+                    </form>
+                @else
+                    <a class="store-pill" href="#download" aria-label="App Store">
+                        <x-icon name="apple" variant="brand" size="22" />
+                        <b>App Store</b>
+                    </a>
+                @endif
+
+                @if(! empty($content['downloads']['google_url']))
+                    <form method="POST" action="{{ route('download', 'google') }}">@csrf
+                        <button type="submit" class="store-pill">
+                            <x-icon name="google-play" variant="brand" size="20" />
+                            <b>Google Play</b>
+                        </button>
+                    </form>
+                @else
+                    <a class="store-pill" href="#download" aria-label="Google Play">
+                        <x-icon name="google-play" variant="brand" size="20" />
+                        <b>Google Play</b>
+                    </a>
+                @endif
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. How It Works (3 Formal Steps) -->
+<section class="ds-section ds-section--subtle" id="steps">
+    <div class="container">
+        <div class="ds-section-head">
+            <h2>{{ $content['steps']['title'] }}</h2>
+        </div>
+
+        <div class="steps-grid">
+            @foreach($content['steps']['items'] as $item)
+                <article class="ds-card step-card">
+                    <span class="step-index">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
+                    <h3>{{ $item['title'] }}</h3>
+                    <p>{{ $item['description'] }}</p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- 3. Core Capabilities (Clean 3x2 Grid) -->
+<section class="ds-section" id="features">
+    <div class="container">
+        <div class="ds-section-head">
+            <h2>{{ $content['features']['title'] }}</h2>
+            <p>{{ $content['features']['description'] }}</p>
+        </div>
+
+        @php
+            $featureIcons = ['tryon', 'location', 'magic-star', 'compare', 'bag', 'wallet'];
+        @endphp
+        <div class="features-grid">
+            @foreach($content['features']['items'] as $item)
+                <article class="ds-card feature-card">
+                    <span class="icon-box">
+                        <x-icon :name="$featureIcons[$loop->index % count($featureIcons)]" variant="linear" size="22" />
+                    </span>
+                    <h3>{{ $item['title'] }}</h3>
+                    <p>{{ $item['description'] }}</p>
+                </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- 4. FAQ -->
+<section class="ds-section ds-section--subtle" id="faq">
+    <div class="container">
+        <div class="ds-section-head">
+            <h2>{{ $content['faq']['title'] }}</h2>
+        </div>
+
+        <div class="faq-stack">
+            @foreach($content['faq']['items'] as $item)
+                <details class="faq-item" @if($loop->first) open @endif>
+                    <summary>
+                        <span>{{ $item['question'] }}</span>
+                        <span class="faq-toggle" aria-hidden="true">
+                            <x-icon name="plus" variant="linear" size="18" />
+                        </span>
+                    </summary>
+                    <div class="faq-body">{{ $item['answer'] }}</div>
+                </details>
+            @endforeach
+        </div>
+    </div>
+</section>
+@endsection

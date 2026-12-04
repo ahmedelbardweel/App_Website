@@ -1,0 +1,1 @@
+<button type="button" class="icon-button theme-toggle" data-theme-toggle aria-label="تفعيل الوضع الداكن" title="تغيير المظهر"><span class="moon-icon"><x-icon name="moon" size="20" /></span><span class="sun-icon"><x-icon name="sun" size="20" /></span></button>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="54" viewBox="0 0 180 54" fill="none">
+  <rect x="0.75" y="0.75" width="178.5" height="52.5" rx="11.25" fill="#111315" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+  <path d="M17.2 14.4c-.36.38-.57.97-.57 1.74v21.72c0 .77.21 1.36.57 1.74l.1.09 12.16-12.16v-.29L17.3 14.31l-.1.09Z" fill="#32BBFF"/>
+  <path d="M33.52 31.6 29.46 27.54v-.29l4.06-4.06.09.05 4.81 2.74c1.37.78 1.37 2.06 0 2.84l-4.81 2.73-.09.05Z" fill="#FFCE00"/>
+  <path d="M33.61 31.55 29.46 27.4 17.2 39.66c.45.48 1.2.54 2.04.06l14.37-8.17Z" fill="#F04438"/>
+  <path d="M33.61 23.25 19.24 15.08c-.84-.48-1.59-.42-2.04.06L29.46 27.4l4.15-4.15Z" fill="#00D47E"/>
+  <text x="48" y="21" fill="rgba(255,255,255,0.82)" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="500">GET IT ON</text>
+  <text x="48" y="38" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">Google Play</text>
+</svg>
