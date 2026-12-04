@@ -44,6 +44,7 @@
             'answer' => 'Answer',
             'apple_url' => 'App Store URL',
             'google_url' => 'Google Play URL',
+            'android_apk_url' => 'Direct Android APK URL',
             'copyright' => 'Copyright Text',
         ]
         : [
@@ -65,6 +66,7 @@
             'answer' => 'الإجابة',
             'apple_url' => 'رابط App Store',
             'google_url' => 'رابط Google Play',
+            'android_apk_url' => 'رابط التنزيل الخارجي للأندرويد (APK)',
             'copyright' => 'نص الحقوق',
         ];
 @endphp
@@ -109,7 +111,7 @@
                 @if($section === 'downloads')
                     <div class="info-box">
                         <x-icon name="info" size="17" />
-                        <p>{{ $isEn ? 'Add your official App Store and Google Play URLs to enable direct store redirects and track clicks.' : 'أضف الروابط الرسمية لمتجري App Store و Google Play لتفعيل التحويل المباشر وتتبّع النقرات.' }}</p>
+                        <p>{{ $isEn ? 'Add official App Store / Google Play links or any HTTPS direct Android APK URL (e.g. GitHub Releases, Google Drive, or Supabase Storage) to activate buttons and track clicks.' : 'أضف الروابط الرسمية لمتجري App Store و Google Play، أو أي رابط HTTPS مباشر لملف الأندرويد (APK) من GitHub أو Google Drive أو Supabase Storage لتفعيل الأزرار وتتبّع النقرات.' }}</p>
                     </div>
                 @endif
 

@@ -89,6 +89,20 @@
                         <b>Google Play</b>
                     </a>
                 @endif
+
+                @if(! empty($content['downloads']['android_apk_url']))
+                    <form method="POST" action="{{ route('download', 'android_apk') }}">@csrf
+                        <button type="submit" class="store-pill store-pill--apk">
+                            <x-icon name="android" variant="brand" size="20" />
+                            <b>{{ $isEn ? 'Android APK' : 'تنزيل مباشر APK' }}</b>
+                        </button>
+                    </form>
+                @else
+                    <a class="store-pill store-pill--apk" href="#download" aria-label="{{ $isEn ? 'Direct Android APK Download' : 'تنزيل مباشر للأندرويد APK' }}">
+                        <x-icon name="android" variant="brand" size="20" />
+                        <b>{{ $isEn ? 'Android APK' : 'تنزيل مباشر APK' }}</b>
+                    </a>
+                @endif
             </div>
         </div>
     </div>

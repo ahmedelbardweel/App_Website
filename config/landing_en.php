@@ -73,6 +73,7 @@ return [
         'description' => 'Available for smartphones on the App Store and Google Play.',
         'apple_url' => null,
         'google_url' => null,
+        'android_apk_url' => null,
     ],
     'support' => [
         'email' => 'brdweelahmed@gmail.com',

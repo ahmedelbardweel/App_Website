@@ -18,8 +18,8 @@ class LandingController extends Controller
 
     public function download(Request $request, string $platform, LandingContent $content, WebsiteAnalytics $analytics): RedirectResponse
     {
-        abort_unless(in_array($platform, ['apple', 'google'], true), 404);
-        $url = $content->get()['downloads'][$platform.'_url'];
+        abort_unless(in_array($platform, ['apple', 'google', 'android_apk'], true), 404);
+        $url = $content->get()['downloads'][$platform.'_url'] ?? null;
         abort_unless($url, 404, 'رابط التنزيل غير متاح بعد.');
         $analytics->record($request, 'download_click', $platform);
         return redirect()->away($url);

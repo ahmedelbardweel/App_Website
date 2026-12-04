@@ -180,9 +180,9 @@
             </div>
 
             <div class="platform-list">
-                @foreach([['apple', 'App Store', 'apple'], ['google', 'Google Play', 'google-play']] as [$platform, $label, $iconName])
+                @foreach([['apple', 'App Store', 'apple'], ['google', 'Google Play', 'google-play'], ['android_apk', $isEn ? 'Android APK' : 'أندرويد مباشر APK', 'android']] as [$platform, $label, $iconName])
                     @php
-                        $count = $stats[$platform];
+                        $count = $stats[$platform] ?? 0;
                         $pct = $stats['clicks'] ? round(($count / $stats['clicks']) * 100) : 0;
                     @endphp
                     <div class="platform-row">

@@ -73,6 +73,7 @@ return [
         'description' => 'متوفر للتحميل على الهواتف الذكية عبر App Store و Google Play.',
         'apple_url' => null,
         'google_url' => null,
+        'android_apk_url' => null,
     ],
     'support' => [
         'email' => 'brdweelahmed@gmail.com',

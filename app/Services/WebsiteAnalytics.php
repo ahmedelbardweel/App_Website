@@ -65,6 +65,7 @@ class WebsiteAnalytics
             'conversion' => $visitors ? round($converted / $visitors * 100, 1) : 0,
             'apple' => (clone $clicks)->where('platform', 'apple')->count(),
             'google' => (clone $clicks)->where('platform', 'google')->count(),
+            'android_apk' => (clone $clicks)->where('platform', 'android_apk')->count(),
             'series' => $series,
             'devices' => (clone $views)->select('device')->selectRaw('COUNT(*) as total')->groupBy('device')->orderByDesc('total')->get(),
             'referrers' => (clone $views)->select('referrer')->selectRaw('COUNT(*) as total')->groupBy('referrer')->orderByDesc('total')->limit(10)->get(),

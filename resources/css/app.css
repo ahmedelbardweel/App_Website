@@ -1059,6 +1059,30 @@ html[lang='en'] .brand-name {
     border-color: var(--primary);
 }
 
+.store-pill--apk {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+.store-pill--apk:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
+[data-theme='dark'] .ds-hero .store-pill--apk {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border-strong);
+}
+
+[data-theme='dark'] .ds-hero .store-pill--apk:hover {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+}
+
 .store-pill small {
     display: block;
     font-size: 11px;
@@ -2479,16 +2503,20 @@ th {
     }
 
     .hero-stores {
-        margin-top: 10px;
-        gap: 10px;
-        flex-wrap: nowrap;
+        margin-top: 8px;
+        gap: 8px;
+        flex-wrap: wrap;
     }
 
     .hero-stores .store-pill {
-        min-height: 46px;
-        padding: 6px 15px;
-        gap: 9px;
+        min-height: 42px;
+        padding: 6px 14px;
+        gap: 8px;
         white-space: nowrap;
+    }
+
+    .hero-stores .store-pill b {
+        font-size: 13px;
     }
 
     .hero-marquee-track {
@@ -2501,7 +2529,7 @@ th {
     }
 
     .iphone-frame {
-        --phone-h: clamp(200px, 36svh, 280px);
+        --phone-h: clamp(185px, 32svh, 255px);
         height: var(--phone-h);
         width: calc(var(--phone-h) * 0.4922);
         flex: 0 0 calc(var(--phone-h) * 0.4922);

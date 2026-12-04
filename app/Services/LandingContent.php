@@ -28,6 +28,9 @@ class LandingContent
             if (! empty($saved['downloads']['google_url'])) {
                 $english['downloads']['google_url'] = $saved['downloads']['google_url'];
             }
+            if (! empty($saved['downloads']['android_apk_url'])) {
+                $english['downloads']['android_apk_url'] = $saved['downloads']['android_apk_url'];
+            }
             if (! empty($saved['merchants']['email'])) {
                 $english['merchants']['email'] = $saved['merchants']['email'];
             }

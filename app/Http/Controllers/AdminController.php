@@ -34,7 +34,9 @@ class AdminController extends Controller
         $editable = Arr::only(config('landing'), ['brand', 'support', 'downloads', 'hero', 'steps', 'features', 'faq', 'footer']);
         $rules = [];
         foreach (Arr::dot($editable) as $path => $default) {
-            if (str_ends_with($path, '_url')) {
+            if ($path === 'downloads.android_apk_url') {
+                $rules['content.'.$path] = ['nullable', 'url:https', 'max:2048'];
+            } elseif (str_ends_with($path, '_url')) {
                 $host = str_contains($path, 'apple') ? 'apps.apple.com' : 'play.google.com';
                 $rules['content.'.$path] = ['nullable', 'url:https', 'max:2048', function (string $attribute, mixed $value, \Closure $fail) use ($host): void {
                     if (parse_url($value, PHP_URL_HOST) !== $host) {
