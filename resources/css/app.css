@@ -622,20 +622,39 @@ html[lang='en'] .brand-name {
     margin-top: clamp(12px, 1.8svh, 20px);
 }
 
-/* Full-Width Smooth Infinite Auto-Gliding Showcase (Viewport-Fitted, Zero Scrollbar) */
+/* Full-Width Smooth Infinite Auto-Gliding Showcase (Mobile-GPU Safe, Zero Texture Clipping) */
 .hero-marquee {
+    position: relative;
     width: 100%;
     overflow: hidden;
     direction: ltr;
     padding: 4px 0;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.hero-marquee::before,
+.hero-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(20px, 5vw, 64px);
+    z-index: 4;
+    pointer-events: none;
+}
+
+.hero-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg) 0%, transparent 100%);
+}
+
+.hero-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg) 0%, transparent 100%);
 }
 
 .hero-marquee-track {
     display: flex;
     width: max-content;
-    will-change: transform;
     animation: hero-marquee-scroll 48s linear 2.2s infinite;
 }
 
@@ -694,6 +713,8 @@ html[lang='en'] .brand-name {
     height: 100%;
     object-fit: cover;
     object-position: top center;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
     image-rendering: -webkit-optimize-contrast;
 }
 
