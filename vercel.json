@@ -11,15 +11,16 @@
   },
   "routes": [
     {
-      "src": "/index\\.php",
-      "dest": "/api/index.php"
+      "src": "/build/(.*)",
+      "dest": "/build/$1"
     },
     {
-      "src": "/\\.htaccess",
-      "status": 404
+      "src": "/images/(.*)",
+      "dest": "/images/$1"
     },
     {
-      "handle": "filesystem"
+      "src": "/(favicon\\.ico|favicon\\.svg|robots\\.txt)",
+      "dest": "/$1"
     },
     {
       "src": "/(.*)",
