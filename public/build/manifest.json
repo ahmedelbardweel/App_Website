@@ -1,7 +1,7 @@
 {
-  "_fonts-CxbFqVSQ.css": {
-    "file": "assets/fonts-CxbFqVSQ.css",
-    "src": "_fonts-CxbFqVSQ.css"
+  "_fonts-BQhRRLgp.css": {
+    "file": "assets/fonts-BQhRRLgp.css",
+    "src": "_fonts-BQhRRLgp.css"
   },
   "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2": {
     "file": "assets/ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2",
@@ -10,14 +10,6 @@
   "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff": {
     "file": "assets/ibm-plex-sans-arabic-400-normal-CFZh1unN.woff",
     "src": "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff"
-  },
-  "_ibm-plex-sans-arabic-500-normal-BletK1Hp.woff": {
-    "file": "assets/ibm-plex-sans-arabic-500-normal-BletK1Hp.woff",
-    "src": "_ibm-plex-sans-arabic-500-normal-BletK1Hp.woff"
-  },
-  "_ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2",
-    "src": "_ibm-plex-sans-arabic-500-normal-Cd6jVIg7.woff2"
   },
   "_ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff": {
     "file": "assets/ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff",
@@ -52,7 +44,7 @@
     "src": "_reem-kufi-700-normal-D4MLSEVm.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DRTjRxpt.css",
+    "file": "assets/app-D57oGOs3.css",
     "name": "app",
     "names": [
       "app.css"

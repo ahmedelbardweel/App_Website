@@ -41,9 +41,9 @@
                                     data-men-src="{{ asset('images/screens/men/'.$screen['id'].'.webp') }}"
                                     data-women-src="{{ asset('images/screens/women/'.$screen['id'].'.webp') }}"
                                     alt="{{ $pass === 0 ? ($isEn ? 'Wasla — '.$screen['en'] : 'تطبيق وصلة — '.$screen['ar']) : '' }}"
-                                    width="720"
-                                    height="1562"
-                                    @if($pass === 0 && $loop->index < 5)
+                                    width="360"
+                                    height="781"
+                                    @if($pass === 0 && $loop->index < 3)
                                         loading="eager"
                                         fetchpriority="high"
                                     @else

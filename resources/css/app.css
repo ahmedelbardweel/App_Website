@@ -636,7 +636,7 @@ html[lang='en'] .brand-name {
     display: flex;
     width: max-content;
     will-change: transform;
-    animation: hero-marquee-scroll 48s linear infinite;
+    animation: hero-marquee-scroll 48s linear 2.2s infinite;
 }
 
 .hero-marquee:hover .hero-marquee-track {

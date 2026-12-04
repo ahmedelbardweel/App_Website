@@ -14,8 +14,7 @@ class LandingContent
     public function get(?string $locale = null): array
     {
         $activeLocale = $locale ?? app()->getLocale();
-        $stored = DB::table('site_settings')->where('key', 'landing')->value('value');
-        $saved = $stored ? json_decode($stored, true, 512, JSON_THROW_ON_ERROR) : [];
+        $saved = $this->readSavedSettings();
 
         if ($activeLocale === 'en') {
             $english = config('landing_en');
@@ -49,10 +48,49 @@ class LandingContent
      */
     public function save(array $content): void
     {
+        $encoded = json_encode($content, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
         DB::table('site_settings')->updateOrInsert(['key' => 'landing'], [
-            'value' => json_encode($content, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR),
+            'value' => $encoded,
             'created_at' => now(),
             'updated_at' => now(),
         ]);
+
+        @file_put_contents($this->cacheFilePath(), $encoded);
+    }
+
+    /**
+     * Read saved landing settings with a short local /tmp file cache for serverless speed.
+     *
+     * @return array<string, mixed>
+     */
+    private function readSavedSettings(): array
+    {
+        $cachePath = $this->cacheFilePath();
+
+        if (is_file($cachePath) && (time() - (int) filemtime($cachePath)) < 60) {
+            $cached = @file_get_contents($cachePath);
+            if (is_string($cached) && $cached !== '') {
+                $decoded = json_decode($cached, true);
+                if (is_array($decoded)) {
+                    return $decoded;
+                }
+            }
+        }
+
+        $stored = DB::table('site_settings')->where('key', 'landing')->value('value');
+
+        if (is_string($stored) && $stored !== '') {
+            @file_put_contents($cachePath, $stored);
+
+            return json_decode($stored, true, 512, JSON_THROW_ON_ERROR);
+        }
+
+        return [];
+    }
+
+    private function cacheFilePath(): string
+    {
+        return sys_get_temp_dir().DIRECTORY_SEPARATOR.'wasla_landing_settings.json';
     }
 }
