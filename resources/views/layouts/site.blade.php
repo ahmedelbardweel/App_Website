@@ -59,10 +59,7 @@
 
 <div class="promo-bar" role="region" aria-label="{{ $isEn ? 'App announcement' : 'إعلان التطبيق' }}" data-promo-bar>
     <div class="promo-bar-in">
-        <div class="promo-bar-lead">
-            <span class="promo-bar-dot" aria-hidden="true"></span>
-            <span class="promo-bar-text">{{ $isEn ? 'Wasla is live & free — try outfits virtually before anyone else. Get it today!' : 'تطبيق وصلة متاح الآن مجانًا — جرّب إطلالتك افتراضيًا قبل الكل ولا تفوّت التجربة!' }}</span>
-        </div>
+        <span class="promo-bar-text">{{ $isEn ? 'Wasla is live & free — try outfits virtually before anyone else. Get it today!' : 'تطبيق وصلة متاح الآن مجانًا — جرّب إطلالتك افتراضيًا قبل الكل ولا تفوّت التجربة!' }}</span>
         <div class="promo-bar-actions">
             <a href="{{ route('home') }}#download" class="promo-bar-cta">
                 <x-icon name="download" variant="linear" size="13" />
