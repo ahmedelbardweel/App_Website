@@ -572,9 +572,10 @@ html[lang='en'] .brand-name {
 }
 
 /* ==========================================================================
-   Hero Section (Full 100% Viewport Height + Twin Tilted iPhone Frames)
+   Hero Section (Full Viewport + Curved iPhone Showcase)
    ========================================================================== */
 .ds-hero {
+    --arc-depth: clamp(32px, 7svh, 72px);
     min-height: calc(100vh - 64px);
     min-height: calc(100svh - 64px);
     display: flex;
@@ -631,6 +632,21 @@ html[lang='en'] .brand-name {
     padding: 4px 0;
 }
 
+.hero-marquee.has-arc {
+    padding-block: 16px calc(var(--arc-depth) + 24px);
+}
+
+.hero-marquee.has-arc + .container {
+    position: relative;
+    z-index: 5;
+    margin-top: calc((var(--arc-depth) + 14px) * -1);
+}
+
+.hero-marquee.has-arc .iphone-frame {
+    transform-origin: center center;
+    transition: none;
+}
+
 .hero-marquee::before,
 .hero-marquee::after {
     content: "";
@@ -653,12 +669,14 @@ html[lang='en'] .brand-name {
 }
 
 .hero-marquee-track {
+    position: relative;
     display: flex;
     width: max-content;
     animation: hero-marquee-scroll 42s linear 0.8s infinite;
 }
 
-.hero-marquee:hover .hero-marquee-track {
+.hero-marquee:hover .hero-marquee-track,
+.hero-marquee:focus-within .hero-marquee-track {
     animation-play-state: paused;
 }
 
@@ -2478,10 +2496,11 @@ th {
     }
 
     .ds-hero {
+        --arc-depth: clamp(14px, 2svh, 18px);
         min-height: calc(100svh - 56px);
-        justify-content: space-evenly;
+        justify-content: center;
         padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
-        gap: clamp(10px, 1.8svh, 16px);
+        gap: clamp(10px, 1.6svh, 14px);
     }
 
     .hero-center h1 {
@@ -2515,9 +2534,13 @@ th {
         animation-duration: 28s;
     }
 
+    .hero-marquee.has-arc + .container {
+        margin-top: calc((var(--arc-depth) + 6px) * -1);
+    }
+
     .hero-marquee-group {
-        gap: 12px;
-        padding-right: 12px;
+        gap: clamp(48px, 12vw, 56px);
+        padding-right: clamp(48px, 12vw, 56px);
     }
 
     .iphone-frame {

@@ -1,4 +1,8 @@
+import { initHeroMarquees } from './hero-marquee';
+
 document.addEventListener('DOMContentLoaded', () => {
+    initHeroMarquees();
+
     const dynamicLogos = document.querySelectorAll('img[data-logo-men-light]');
     const appFavicon = document.getElementById('app-favicon');
     const syncLogos = () => {
