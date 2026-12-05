@@ -306,12 +306,12 @@ html.promo-dismissed .promo-bar {
 }
 
 .promo-bar-close {
-    width: 27px;
-    height: 27px;
+    width: 26px;
+    height: 26px;
     border: 0;
-    border-radius: var(--r-pill);
-    background: transparent;
-    color: rgba(255, 255, 255, 0.72);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: rgba(255, 255, 255, 0.9);
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -321,7 +321,7 @@ html.promo-dismissed .promo-bar {
 }
 
 .promo-bar-close:hover {
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.24);
     color: #ffffff;
 }
 
@@ -2757,6 +2757,11 @@ th {
         height: 24px;
         padding: 0 9px;
         font-size: 10.5px;
+    }
+
+    .promo-bar-close {
+        width: 24px;
+        height: 24px;
     }
 
     .hero-center h1 {
