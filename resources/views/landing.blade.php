@@ -21,9 +21,19 @@
 <section class="ds-hero" id="download">
     <div class="container">
         <div class="hero-center hero-head">
-            <h1>
-                {{ $content['hero']['title'] }}
-                <span class="text-primary">{{ $content['hero']['highlight'] }}</span>
+            <h1
+                class="hero-typewriter"
+                data-typewriter
+                data-title="{{ $content['hero']['title'] }}"
+                data-highlight="{{ $content['hero']['highlight'] }}"
+            >
+                <span class="hero-typewriter-ghost">
+                    {{ $content['hero']['title'] }}
+                    <span class="text-primary">{{ $content['hero']['highlight'] }}</span>
+                </span>
+                <span class="hero-typewriter-live" aria-hidden="true">
+                    <span data-tw-title></span><span class="text-primary" data-tw-highlight></span><span class="type-caret"></span>
+                </span>
             </h1>
         </div>
     </div>

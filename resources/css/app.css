@@ -627,6 +627,59 @@ html[lang='en'] .brand-name {
     color: var(--text);
 }
 
+.hero-typewriter {
+    display: grid;
+    place-items: center;
+}
+
+.hero-typewriter-ghost,
+.hero-typewriter-live {
+    grid-area: 1 / 1;
+}
+
+.hero-typewriter-live {
+    display: none;
+}
+
+.hero-typewriter.is-typing .hero-typewriter-ghost {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.hero-typewriter.is-typing .hero-typewriter-live {
+    display: block;
+}
+
+.type-caret {
+    display: inline-block;
+    width: 2.5px;
+    height: 0.92em;
+    margin-inline-start: 4px;
+    vertical-align: -0.1em;
+    border-radius: 2px;
+    background: var(--primary);
+    animation: type-caret-blink 0.9s steps(1, end) infinite;
+}
+
+@keyframes type-caret-blink {
+    0%, 55% {
+        opacity: 1;
+    }
+    55.01%, 100% {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-typewriter.is-typing .hero-typewriter-ghost {
+        visibility: visible;
+    }
+
+    .hero-typewriter.is-typing .hero-typewriter-live {
+        display: none;
+    }
+}
+
 .hero-lead {
     margin-inline: auto;
     font-size: clamp(13.5px, 12.5px + 0.2vw, 15.5px);

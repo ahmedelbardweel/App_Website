@@ -3,6 +3,84 @@ import { initHeroMarquees } from './hero-marquee';
 document.addEventListener('DOMContentLoaded', () => {
     initHeroMarquees();
 
+    // Bilingual RTL/LTR Typewriter Effect on Hero Headline (preserves Arabic ligatures & zero CLS)
+    document.querySelectorAll('[data-typewriter]').forEach((heading) => {
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        if (reducedMotion.matches) return;
+
+        const titleEl = heading.querySelector('[data-tw-title]');
+        const highlightEl = heading.querySelector('[data-tw-highlight]');
+        if (!titleEl || !highlightEl) return;
+
+        const rawTitle = (heading.dataset.title || '').trim();
+        const rawHighlight = (heading.dataset.highlight || '').trim();
+        const fullTitle = rawHighlight ? `${rawTitle} ` : rawTitle;
+        const lang = document.documentElement.lang || 'ar';
+
+        const splitGraphemes = (text) => {
+            if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+                const segmenter = new Intl.Segmenter(lang, { granularity: 'grapheme' });
+                return Array.from(segmenter.segment(text), (s) => s.segment);
+            }
+            return Array.from(text);
+        };
+
+        const titleChars = splitGraphemes(fullTitle);
+        const highlightChars = splitGraphemes(rawHighlight);
+        const total = titleChars.length + highlightChars.length;
+        if (!total) return;
+
+        heading.classList.add('is-typing');
+
+        let index = 0;
+        let deleting = false;
+        let timer = null;
+
+        const renderStep = () => {
+            const titleCount = Math.min(index, titleChars.length);
+            const highlightCount = Math.max(0, index - titleChars.length);
+            titleEl.textContent = titleChars.slice(0, titleCount).join('');
+            highlightEl.textContent = highlightChars.slice(0, highlightCount).join('');
+        };
+
+        const tick = () => {
+            if (document.hidden) {
+                timer = window.setTimeout(tick, 400);
+                return;
+            }
+
+            if (!deleting) {
+                index += 1;
+                renderStep();
+                if (index >= total) {
+                    deleting = true;
+                    timer = window.setTimeout(tick, 3600);
+                    return;
+                }
+                timer = window.setTimeout(tick, 58);
+            } else {
+                index -= 1;
+                renderStep();
+                if (index <= 0) {
+                    deleting = false;
+                    timer = window.setTimeout(tick, 450);
+                    return;
+                }
+                timer = window.setTimeout(tick, 30);
+            }
+        };
+
+        renderStep();
+        timer = window.setTimeout(tick, 220);
+
+        reducedMotion.addEventListener('change', (e) => {
+            if (e.matches && timer) {
+                window.clearTimeout(timer);
+                heading.classList.remove('is-typing');
+            }
+        });
+    });
+
     const dynamicLogos = document.querySelectorAll('img[data-logo-men-light]');
     const appFavicon = document.getElementById('app-favicon');
     const syncLogos = () => {
