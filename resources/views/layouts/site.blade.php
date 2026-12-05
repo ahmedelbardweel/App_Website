@@ -50,6 +50,7 @@
             if (b === 'men' || b === 'women') document.documentElement.dataset.brand = b;
         } catch (e) {}
     </script>
+    @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>

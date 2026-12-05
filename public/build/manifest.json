@@ -1,19 +1,19 @@
 {
-  "_fonts-BQhRRLgp.css": {
-    "file": "assets/fonts-BQhRRLgp.css",
-    "src": "_fonts-BQhRRLgp.css"
+  "_fonts-CclRku3C.css": {
+    "file": "assets/fonts-CclRku3C.css",
+    "src": "_fonts-CclRku3C.css"
   },
   "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2": {
     "file": "assets/ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2",
     "src": "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2"
   },
-  "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff": {
-    "file": "assets/ibm-plex-sans-arabic-400-normal-CFZh1unN.woff",
-    "src": "_ibm-plex-sans-arabic-400-normal-CFZh1unN.woff"
+  "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2",
+    "src": "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2"
   },
-  "_ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff": {
-    "file": "assets/ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff",
-    "src": "_ibm-plex-sans-arabic-600-normal-Dk5eISD_.woff"
+  "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2",
+    "src": "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2"
   },
   "_ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2": {
     "file": "assets/ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2",
@@ -23,28 +23,24 @@
     "file": "assets/ibm-plex-sans-arabic-700-normal-BzSf6GNr.woff2",
     "src": "_ibm-plex-sans-arabic-700-normal-BzSf6GNr.woff2"
   },
-  "_ibm-plex-sans-arabic-700-normal-Cl4F7CZR.woff": {
-    "file": "assets/ibm-plex-sans-arabic-700-normal-Cl4F7CZR.woff",
-    "src": "_ibm-plex-sans-arabic-700-normal-Cl4F7CZR.woff"
-  },
-  "_playfair-display-700-normal-Bc_1Q1cG.woff": {
-    "file": "assets/playfair-display-700-normal-Bc_1Q1cG.woff",
-    "src": "_playfair-display-700-normal-Bc_1Q1cG.woff"
+  "_ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2": {
+    "file": "assets/ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2",
+    "src": "_ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2"
   },
   "_playfair-display-700-normal-CuDiGg7c.woff2": {
     "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
     "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
   },
-  "_reem-kufi-700-normal-CFkdsF2J.woff": {
-    "file": "assets/reem-kufi-700-normal-CFkdsF2J.woff",
-    "src": "_reem-kufi-700-normal-CFkdsF2J.woff"
+  "_reem-kufi-variable-normal-D4haMHFz.woff2": {
+    "file": "assets/reem-kufi-variable-normal-D4haMHFz.woff2",
+    "src": "_reem-kufi-variable-normal-D4haMHFz.woff2"
   },
-  "_reem-kufi-700-normal-D4MLSEVm.woff2": {
-    "file": "assets/reem-kufi-700-normal-D4MLSEVm.woff2",
-    "src": "_reem-kufi-700-normal-D4MLSEVm.woff2"
+  "_reem-kufi-variable-normal-DEc70LOo.woff2": {
+    "file": "assets/reem-kufi-variable-normal-DEc70LOo.woff2",
+    "src": "_reem-kufi-variable-normal-DEc70LOo.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-rKGQYsYG.css",
+    "file": "assets/app-DgmG0mFE.css",
     "name": "app",
     "names": [
       "app.css"

@@ -262,8 +262,10 @@ svg {
 
 .brand-name {
     font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
-    font-size: 22px;
+    font-optical-sizing: auto;
+    font-size: 23px;
     font-weight: 700;
+    font-style: normal;
     line-height: 1;
 }
 

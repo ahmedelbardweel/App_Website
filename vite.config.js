@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
-import { bunny } from 'laravel-vite-plugin/fonts';
+import { google } from 'laravel-vite-plugin/fonts';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
@@ -9,14 +9,20 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                bunny('IBM Plex Sans Arabic', {
+                google('IBM Plex Sans Arabic', {
                     weights: [400, 600, 700],
+                    subsets: ['arabic', 'latin'],
+                    optimizedFallbacks: false,
                 }),
-                bunny('Reem Kufi', {
-                    weights: [700],
+                google('Reem Kufi', {
+                    weights: [400, 600, 700],
+                    subsets: ['arabic', 'latin'],
+                    optimizedFallbacks: false,
                 }),
-                bunny('Playfair Display', {
+                google('Playfair Display', {
                     weights: [700],
+                    subsets: ['latin'],
+                    optimizedFallbacks: false,
                 }),
             ],
         }),
