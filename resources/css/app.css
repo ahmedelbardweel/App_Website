@@ -2547,8 +2547,8 @@ th {
     }
 
     .hero-marquee-group {
-        gap: clamp(48px, 12vw, 56px);
-        padding-right: clamp(48px, 12vw, 56px);
+        gap: clamp(24px, 6.5vw, 30px);
+        padding-right: clamp(24px, 6.5vw, 30px);
     }
 
     .iphone-frame {
