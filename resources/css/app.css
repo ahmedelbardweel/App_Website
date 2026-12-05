@@ -237,6 +237,10 @@ html.promo-dismissed .promo-bar {
 }
 
 .promo-bar {
+    position: sticky;
+    top: 0;
+    z-index: 45;
+    width: 100%;
     background: #111111;
     color: #ffffff;
     border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -251,30 +255,32 @@ html.promo-dismissed .promo-bar {
 }
 
 .promo-bar-in {
-    display: grid;
-    grid-template-columns: 26px minmax(0, 1fr) 26px;
-    align-items: center;
-    gap: 8px;
+    width: 100%;
     height: 100%;
-}
-
-.promo-bar-content {
+    padding-inline: 20px;
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 10px;
+    justify-content: space-between;
+    gap: 14px;
     min-width: 0;
-    font-size: 12px;
-    line-height: 1;
-    white-space: nowrap;
 }
 
 .promo-bar-text {
-    color: rgba(255, 255, 255, 0.9);
+    color: rgba(255, 255, 255, 0.92);
+    font-size: 12px;
     font-weight: 500;
+    line-height: 1;
+    min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.promo-bar-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
 }
 
 .promo-bar-cta {
@@ -282,7 +288,7 @@ html.promo-dismissed .promo-bar {
     align-items: center;
     gap: 5px;
     height: 23px;
-    padding: 0 10px;
+    padding: 0 11px;
     border-radius: var(--r-pill);
     background: rgba(255, 255, 255, 0.14);
     color: #ffffff;
@@ -300,7 +306,6 @@ html.promo-dismissed .promo-bar {
 .promo-bar-close {
     width: 24px;
     height: 24px;
-    justify-self: end;
     border: 0;
     border-radius: var(--r-pill);
     background: transparent;
@@ -309,6 +314,7 @@ html.promo-dismissed .promo-bar {
     align-items: center;
     justify-content: center;
     cursor: pointer;
+    flex-shrink: 0;
     transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
 }
 
@@ -327,6 +333,10 @@ html.promo-dismissed .promo-bar {
     background: var(--bg);
     border-bottom: 1px solid transparent;
     transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease);
+}
+
+body.has-promo-bar .appbar {
+    top: var(--topbar-h, 0px);
 }
 
 .appbar[data-surface='subtle'] {
@@ -981,6 +991,7 @@ html[lang='en'] .brand-name {
 .ds-section {
     padding: 60px 0;
     background: var(--bg);
+    scroll-margin-top: calc(58px + var(--topbar-h, 0px));
 }
 
 .ds-section--subtle {
@@ -2727,14 +2738,16 @@ th {
     }
 
     .promo-bar-in {
-        grid-template-columns: 0 minmax(0, 1fr) 24px;
-        gap: 6px;
+        padding-inline: 12px;
+        gap: 8px;
     }
 
-    .promo-bar-content {
-        justify-content: flex-start;
-        gap: 7px;
+    .promo-bar-text {
         font-size: 11px;
+    }
+
+    .promo-bar-actions {
+        gap: 6px;
     }
 
     .promo-bar-cta {
