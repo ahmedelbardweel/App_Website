@@ -59,11 +59,14 @@
 
 <div class="promo-bar" role="region" aria-label="{{ $isEn ? 'App announcement' : 'إعلان التطبيق' }}" data-promo-bar>
     <div class="promo-bar-in">
-        <span class="promo-bar-text">{{ $isEn ? 'Try outfits virtually before you buy with Wasla' : 'جرّب ملابسك افتراضيًا قبل الشراء في تطبيق وصلة' }}</span>
+        <div class="promo-bar-lead">
+            <span class="promo-bar-dot" aria-hidden="true"></span>
+            <span class="promo-bar-text">{{ $isEn ? 'Wasla is live & free — try outfits virtually before anyone else. Get it today!' : 'تطبيق وصلة متاح الآن مجانًا — جرّب إطلالتك افتراضيًا قبل الكل ولا تفوّت التجربة!' }}</span>
+        </div>
         <div class="promo-bar-actions">
             <a href="{{ route('home') }}#download" class="promo-bar-cta">
                 <x-icon name="download" variant="linear" size="13" />
-                <span>{{ $isEn ? 'Download Now' : 'حمّل الآن' }}</span>
+                <span>{{ $isEn ? 'Download Free' : 'حمّله الآن' }}</span>
             </a>
             <button type="button" class="promo-bar-close" data-promo-close aria-label="{{ $isEn ? 'Close announcement' : 'إغلاق الشريط' }}">
                 <x-icon name="close" variant="linear" size="14" />
