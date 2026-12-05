@@ -799,8 +799,83 @@ html[lang='en'] .brand-name {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero-marquee-track {
+    .hero-marquee-track,
+    .brands-marquee-track {
         animation: none;
+    }
+}
+
+/* Monochrome Brands Marquee Strip */
+.brands-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    direction: ltr;
+    margin-top: clamp(10px, 1.6svh, 20px);
+    padding: 8px 0;
+}
+
+.brands-marquee::before,
+.brands-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: clamp(32px, 8vw, 110px);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.brands-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, var(--bg) 0%, transparent 100%);
+}
+
+.brands-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, var(--bg) 0%, transparent 100%);
+}
+
+.brands-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: brands-marquee-scroll 34s linear infinite;
+}
+
+.brands-marquee:hover .brands-marquee-track {
+    animation-play-state: paused;
+}
+
+.brands-marquee-group {
+    display: flex;
+    align-items: center;
+    gap: clamp(36px, 4.2vw, 60px);
+    padding-right: clamp(36px, 4.2vw, 60px);
+    flex-shrink: 0;
+}
+
+.brand-logo-item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    color: var(--text);
+    opacity: 0.42;
+    transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+
+.brand-logo-item:hover {
+    opacity: 0.95;
+    transform: translateY(-1px);
+}
+
+@keyframes brands-marquee-scroll {
+    from {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
     }
 }
 
@@ -2606,6 +2681,20 @@ th {
 
     .iphone-screen {
         border-radius: 19px;
+    }
+
+    .brands-marquee {
+        margin-top: 4px;
+        padding: 4px 0;
+    }
+
+    .brands-marquee-group {
+        gap: 28px;
+        padding-right: 28px;
+    }
+
+    .brand-logo-item svg {
+        transform: scale(0.8);
     }
 
     .ds-section {

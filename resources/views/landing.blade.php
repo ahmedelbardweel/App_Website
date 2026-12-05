@@ -132,6 +132,8 @@
             </div>
         </div>
     </div>
+
+    <x-brands-marquee />
 </section>
 
 <!-- 2. How It Works (3 Formal Steps) -->
