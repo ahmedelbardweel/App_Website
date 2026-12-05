@@ -9,8 +9,8 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                google('IBM Plex Sans Arabic', {
-                    weights: [400, 600, 700],
+                google('El Messiri', {
+                    weights: [400, 500, 600, 700],
                     subsets: ['arabic', 'latin'],
                     optimizedFallbacks: false,
                 }),

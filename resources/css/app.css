@@ -5,7 +5,7 @@
 @source '../views/**/*.blade.php';
 
 @theme {
-    --font-sans: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    --font-sans: 'El Messiri', ui-sans-serif, system-ui, sans-serif;
 }
 
 /* ==========================================================================
@@ -150,7 +150,8 @@ body::-webkit-scrollbar {
 }
 
 body {
-    font-family: 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+    font-family: 'El Messiri', ui-sans-serif, system-ui, sans-serif;
+    font-optical-sizing: auto;
     letter-spacing: 0;
     background: var(--bg);
     color: var(--text);
@@ -261,7 +262,7 @@ svg {
 }
 
 .brand-name {
-    font-family: 'Reem Kufi', 'IBM Plex Sans Arabic', sans-serif;
+    font-family: 'Reem Kufi', 'El Messiri', sans-serif;
     font-optical-sizing: auto;
     font-size: 23px;
     font-weight: 700;

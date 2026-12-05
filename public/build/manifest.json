@@ -1,31 +1,15 @@
 {
-  "_fonts-CclRku3C.css": {
-    "file": "assets/fonts-CclRku3C.css",
-    "src": "_fonts-CclRku3C.css"
+  "_el-messiri-variable-normal-Bu1-TUyk.woff2": {
+    "file": "assets/el-messiri-variable-normal-Bu1-TUyk.woff2",
+    "src": "_el-messiri-variable-normal-Bu1-TUyk.woff2"
   },
-  "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2",
-    "src": "_ibm-plex-sans-arabic-400-normal-Bo5KPYvw.woff2"
+  "_el-messiri-variable-normal-ByM1XsMv.woff2": {
+    "file": "assets/el-messiri-variable-normal-ByM1XsMv.woff2",
+    "src": "_el-messiri-variable-normal-ByM1XsMv.woff2"
   },
-  "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2",
-    "src": "_ibm-plex-sans-arabic-400-normal-CyU-ddYS.woff2"
-  },
-  "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2",
-    "src": "_ibm-plex-sans-arabic-600-normal-0pRdybE_.woff2"
-  },
-  "_ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2",
-    "src": "_ibm-plex-sans-arabic-600-normal-KrqB56Mw.woff2"
-  },
-  "_ibm-plex-sans-arabic-700-normal-BzSf6GNr.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-700-normal-BzSf6GNr.woff2",
-    "src": "_ibm-plex-sans-arabic-700-normal-BzSf6GNr.woff2"
-  },
-  "_ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2": {
-    "file": "assets/ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2",
-    "src": "_ibm-plex-sans-arabic-700-normal-DrtBj6UE.woff2"
+  "_fonts-CTJEstyY.css": {
+    "file": "assets/fonts-CTJEstyY.css",
+    "src": "_fonts-CTJEstyY.css"
   },
   "_playfair-display-700-normal-CuDiGg7c.woff2": {
     "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
@@ -40,7 +24,7 @@
     "src": "_reem-kufi-variable-normal-DEc70LOo.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-DgmG0mFE.css",
+    "file": "assets/app-H7IUHkAv.css",
     "name": "app",
     "names": [
       "app.css"
