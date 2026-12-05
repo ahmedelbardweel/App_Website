@@ -3,20 +3,20 @@
     "file": "assets/el-messiri-variable-normal-ByM1XsMv.woff2",
     "src": "_el-messiri-variable-normal-ByM1XsMv.woff2"
   },
-  "_fonts-CiLQgp99.css": {
-    "file": "assets/fonts-CiLQgp99.css",
-    "src": "_fonts-CiLQgp99.css"
-  },
-  "_playfair-display-700-normal-CuDiGg7c.woff2": {
-    "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
-    "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
+  "_fonts-B0LU097g.css": {
+    "file": "assets/fonts-B0LU097g.css",
+    "src": "_fonts-B0LU097g.css"
   },
   "_reem-kufi-variable-normal-DEc70LOo.woff2": {
     "file": "assets/reem-kufi-variable-normal-DEc70LOo.woff2",
     "src": "_reem-kufi-variable-normal-DEc70LOo.woff2"
   },
+  "_zeyada-400-normal-CeS9YM0O.woff2": {
+    "file": "assets/zeyada-400-normal-CeS9YM0O.woff2",
+    "src": "_zeyada-400-normal-CeS9YM0O.woff2"
+  },
   "resources/css/app.css": {
-    "file": "assets/app-DWPFoecE.css",
+    "file": "assets/app-UHZ0jleC.css",
     "name": "app",
     "names": [
       "app.css"

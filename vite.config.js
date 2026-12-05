@@ -19,8 +19,8 @@ export default defineConfig({
                     subsets: ['arabic'],
                     optimizedFallbacks: false,
                 }),
-                google('Playfair Display', {
-                    weights: [700],
+                google('Zeyada', {
+                    weights: [400],
                     subsets: ['latin'],
                     optimizedFallbacks: false,
                 }),
