@@ -3,6 +3,16 @@
     $brandName = $content['brand']['name'] ?? ($isEn ? 'Wasla' : 'وصلة');
     $metaDescription = $content['hero']['description'] ?? ($isEn ? 'Download the Wasla app to explore local fashion shops and preview outfits virtually.' : 'تطبيق أزياء متكامل يجمع المتاجر المحلية والتجربة الافتراضية على هاتفك.');
     $ogImage = asset('images/logo-men-light.png');
+    $supportEmail = $content['support']['email'] ?? config('landing.support.email', 'brdweelahmed@gmail.com');
+    $supportSubject = $isEn
+        ? 'Technical Support Request — Wasla App'
+        : 'طلب دعم فني — تطبيق وصلة';
+    $supportBody = $isEn
+        ? "Hello Wasla Support Team,\n\nI need help with:\n[Write your issue or question here]\n\nDevice (Android / iOS): \n\nThank you."
+        : "مرحبًا فريق الدعم الفني في تطبيق وصلة،\n\nأحتاج للمساعدة بخصوص:\n[اكتب مشكلتك أو استفسارك هنا]\n\nنوع الجهاز (أندرويد / آيفون): \n\nشكرًا لكم.";
+    $supportMailto = $supportEmail
+        ? 'mailto:' . $supportEmail . '?subject=' . rawurlencode($supportSubject) . '&body=' . rawurlencode($supportBody)
+        : '#';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $isEn ? 'en' : 'ar' }}" dir="{{ $isEn ? 'ltr' : 'rtl' }}" data-theme="light" data-brand="men">
@@ -57,15 +67,15 @@
 <body class="has-promo-bar">
 <a class="skip-link" href="#main">{{ $isEn ? 'Skip to content' : 'انتقل إلى المحتوى' }}</a>
 
-<div class="promo-bar" role="region" aria-label="{{ $isEn ? 'App announcement' : 'إعلان التطبيق' }}" data-promo-bar>
+<div class="promo-bar" role="region" aria-label="{{ $isEn ? 'Technical support' : 'الدعم الفني' }}" data-promo-bar>
     <div class="promo-bar-in">
-        <span class="promo-bar-text">{{ $isEn ? 'Wasla is live & free — try outfits virtually before anyone else. Get it today!' : 'تطبيق وصلة متاح الآن مجانًا — جرّب إطلالتك افتراضيًا قبل الكل ولا تفوّت التجربة!' }}</span>
+        <span class="promo-bar-text">{{ $isEn ? 'Need help? Click "Email Support" to open a pre-filled email — just write your message and hit send.' : 'تواجه مشكلة أو لديك استفسار؟ اضغط على «راسل الدعم» لتفتح لك رسالة بريد جاهزة — أضف تفاصيلك وأرسلها فورًا.' }}</span>
         <div class="promo-bar-actions">
-            <a href="{{ route('home') }}#download" class="promo-bar-cta">
-                <x-icon name="download" variant="linear" size="13" />
-                <span>{{ $isEn ? 'Download Free' : 'حمّله الآن' }}</span>
+            <a href="{{ $supportMailto }}" class="promo-bar-cta" title="{{ $supportEmail }}">
+                <x-icon name="mail" variant="linear" size="13" />
+                <span>{{ $isEn ? 'Email Support' : 'راسل الدعم' }}</span>
             </a>
-            <button type="button" class="promo-bar-close" data-promo-close aria-label="{{ $isEn ? 'Close announcement' : 'إغلاق الشريط' }}">
+            <button type="button" class="promo-bar-close" data-promo-close aria-label="{{ $isEn ? 'Close bar' : 'إغلاق الشريط' }}">
                 <x-icon name="close" variant="linear" size="14" />
             </button>
         </div>
@@ -166,14 +176,13 @@
             <div>
                 <h2 class="footer-heading">{{ $isEn ? 'Technical Support' : 'الدعم الفني' }}</h2>
                 @php
-                    $supportEmail = $content['support']['email'] ?? config('landing.support.email');
                     $supportWhatsapp = $content['support']['whatsapp'] ?? config('landing.support.whatsapp');
                     $whatsappDigits = $supportWhatsapp ? preg_replace('/\D+/', '', $supportWhatsapp) : null;
                 @endphp
                 <ul>
                     @if($supportEmail)
                         <li>
-                            <a href="mailto:{{ $supportEmail }}" class="footer-contact-link">
+                            <a href="{{ $supportMailto }}" class="footer-contact-link">
                                 <x-icon name="mail" variant="linear" size="15" />
                                 <span dir="ltr">{{ $supportEmail }}</span>
                             </a>
