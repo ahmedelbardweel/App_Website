@@ -48,13 +48,30 @@
             const b = localStorage.getItem('wasla-brand');
             if (t === 'dark' || t === 'light') document.documentElement.dataset.theme = t;
             if (b === 'men' || b === 'women') document.documentElement.dataset.brand = b;
+            if (sessionStorage.getItem('wasla-promo-closed') === '1') document.documentElement.classList.add('promo-dismissed');
         } catch (e) {}
     </script>
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body>
+<body class="has-promo-bar">
 <a class="skip-link" href="#main">{{ $isEn ? 'Skip to content' : 'انتقل إلى المحتوى' }}</a>
+
+<div class="promo-bar" role="region" aria-label="{{ $isEn ? 'App announcement' : 'إعلان التطبيق' }}" data-promo-bar>
+    <div class="container promo-bar-in">
+        <span class="promo-bar-spacer" aria-hidden="true"></span>
+        <div class="promo-bar-content">
+            <span class="promo-bar-text">{{ $isEn ? 'Try outfits virtually before you buy with Wasla' : 'جرّب ملابسك افتراضيًا قبل الشراء في تطبيق وصلة' }}</span>
+            <a href="{{ route('home') }}#download" class="promo-bar-cta">
+                <x-icon name="download" variant="linear" size="13" />
+                <span>{{ $isEn ? 'Download Now' : 'حمّل الآن' }}</span>
+            </a>
+        </div>
+        <button type="button" class="promo-bar-close" data-promo-close aria-label="{{ $isEn ? 'Close announcement' : 'إغلاق الشريط' }}">
+            <x-icon name="close" variant="linear" size="14" />
+        </button>
+    </div>
+</div>
 
 <header class="appbar">
     <div class="container appbar-in">

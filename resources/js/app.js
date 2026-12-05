@@ -3,6 +3,18 @@ import { initHeroMarquees } from './hero-marquee';
 document.addEventListener('DOMContentLoaded', () => {
     initHeroMarquees();
 
+    // Dismissible top announcement bar
+    document.querySelectorAll('[data-promo-close]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            document.documentElement.classList.add('promo-dismissed');
+            try {
+                sessionStorage.setItem('wasla-promo-closed', '1');
+            } catch {
+                // Ignore storage errors in private mode.
+            }
+        });
+    });
+
     // Rotating Bilingual RTL/LTR Typewriter Effect on Hero Headline (preserves Arabic ligatures & zero CLS)
     document.querySelectorAll('[data-typewriter]').forEach((heading) => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');

@@ -222,6 +222,102 @@ svg {
 }
 
 /* ==========================================================================
+   Top Announcement Bar (Compact Single-Line Dismissible Black Bar)
+   ========================================================================== */
+:root {
+    --topbar-h: 36px;
+}
+
+html.promo-dismissed {
+    --topbar-h: 0px;
+}
+
+html.promo-dismissed .promo-bar {
+    display: none;
+}
+
+.promo-bar {
+    background: #111111;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+}
+
+[data-theme='dark'] .promo-bar {
+    background: #161616;
+    border-bottom-color: var(--border);
+}
+
+.promo-bar-in {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr) 26px;
+    align-items: center;
+    gap: 8px;
+    height: 100%;
+}
+
+.promo-bar-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 0;
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.promo-bar-text {
+    color: rgba(255, 255, 255, 0.9);
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.promo-bar-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 23px;
+    padding: 0 10px;
+    border-radius: var(--r-pill);
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    font-size: 11.5px;
+    font-weight: 700;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: background var(--t-fast) var(--ease);
+}
+
+.promo-bar-cta:hover {
+    background: var(--primary-btn);
+}
+
+.promo-bar-close {
+    width: 24px;
+    height: 24px;
+    justify-self: end;
+    border: 0;
+    border-radius: var(--r-pill);
+    background: transparent;
+    color: rgba(255, 255, 255, 0.72);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease);
+}
+
+.promo-bar-close:hover {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+}
+
+/* ==========================================================================
    AppBar (64px, True Geometric Center Grid 1fr auto 1fr, Unified 38px Controls)
    ========================================================================== */
 .appbar {
@@ -592,8 +688,8 @@ html[lang='en'] .brand-name {
    ========================================================================== */
 .ds-hero {
     --arc-depth: clamp(28px, 6.2svh, 64px);
-    min-height: calc(100vh - 58px);
-    min-height: calc(100svh - 58px);
+    min-height: calc(100vh - 58px - var(--topbar-h, 0px));
+    min-height: calc(100svh - 58px - var(--topbar-h, 0px));
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -2624,10 +2720,27 @@ th {
 
     .ds-hero {
         --arc-depth: clamp(14px, 2svh, 18px);
-        min-height: calc(100svh - 56px);
+        min-height: calc(100svh - 56px - var(--topbar-h, 0px));
         justify-content: center;
         padding: 10px 0 calc(16px + env(safe-area-inset-bottom, 0px));
         gap: clamp(10px, 1.6svh, 14px);
+    }
+
+    .promo-bar-in {
+        grid-template-columns: 0 minmax(0, 1fr) 24px;
+        gap: 6px;
+    }
+
+    .promo-bar-content {
+        justify-content: flex-start;
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .promo-bar-cta {
+        height: 22px;
+        padding: 0 8px;
+        font-size: 10.5px;
     }
 
     .hero-center h1 {
