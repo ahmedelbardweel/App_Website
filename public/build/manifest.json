@@ -1,30 +1,22 @@
 {
-  "_el-messiri-variable-normal-Bu1-TUyk.woff2": {
-    "file": "assets/el-messiri-variable-normal-Bu1-TUyk.woff2",
-    "src": "_el-messiri-variable-normal-Bu1-TUyk.woff2"
-  },
   "_el-messiri-variable-normal-ByM1XsMv.woff2": {
     "file": "assets/el-messiri-variable-normal-ByM1XsMv.woff2",
     "src": "_el-messiri-variable-normal-ByM1XsMv.woff2"
   },
-  "_fonts-CTJEstyY.css": {
-    "file": "assets/fonts-CTJEstyY.css",
-    "src": "_fonts-CTJEstyY.css"
+  "_fonts-CiLQgp99.css": {
+    "file": "assets/fonts-CiLQgp99.css",
+    "src": "_fonts-CiLQgp99.css"
   },
   "_playfair-display-700-normal-CuDiGg7c.woff2": {
     "file": "assets/playfair-display-700-normal-CuDiGg7c.woff2",
     "src": "_playfair-display-700-normal-CuDiGg7c.woff2"
-  },
-  "_reem-kufi-variable-normal-D4haMHFz.woff2": {
-    "file": "assets/reem-kufi-variable-normal-D4haMHFz.woff2",
-    "src": "_reem-kufi-variable-normal-D4haMHFz.woff2"
   },
   "_reem-kufi-variable-normal-DEc70LOo.woff2": {
     "file": "assets/reem-kufi-variable-normal-DEc70LOo.woff2",
     "src": "_reem-kufi-variable-normal-DEc70LOo.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-H7IUHkAv.css",
+    "file": "assets/app-Bvflwmh3.css",
     "name": "app",
     "names": [
       "app.css"

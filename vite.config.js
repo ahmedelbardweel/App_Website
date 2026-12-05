@@ -11,12 +11,12 @@ export default defineConfig({
             fonts: [
                 google('El Messiri', {
                     weights: [400, 500, 600, 700],
-                    subsets: ['arabic', 'latin'],
+                    subsets: ['arabic'],
                     optimizedFallbacks: false,
                 }),
                 google('Reem Kufi', {
                     weights: [400, 600, 700],
-                    subsets: ['arabic', 'latin'],
+                    subsets: ['arabic'],
                     optimizedFallbacks: false,
                 }),
                 google('Playfair Display', {
