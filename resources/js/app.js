@@ -3,7 +3,7 @@ import { initHeroMarquees } from './hero-marquee';
 document.addEventListener('DOMContentLoaded', () => {
     initHeroMarquees();
 
-    // Bilingual RTL/LTR Typewriter Effect on Hero Headline (preserves Arabic ligatures & zero CLS)
+    // Rotating Bilingual RTL/LTR Typewriter Effect on Hero Headline (preserves Arabic ligatures & zero CLS)
     document.querySelectorAll('[data-typewriter]').forEach((heading) => {
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         if (reducedMotion.matches) return;
@@ -12,11 +12,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const highlightEl = heading.querySelector('[data-tw-highlight]');
         if (!titleEl || !highlightEl) return;
 
-        const rawTitle = (heading.dataset.title || '').trim();
-        const rawHighlight = (heading.dataset.highlight || '').trim();
-        const fullTitle = rawHighlight ? `${rawTitle} ` : rawTitle;
-        const lang = document.documentElement.lang || 'ar';
+        let parsedPhrases = [];
+        try {
+            parsedPhrases = JSON.parse(heading.dataset.phrases || '[]');
+        } catch {
+            parsedPhrases = [];
+        }
+        if (!Array.isArray(parsedPhrases) || !parsedPhrases.length) return;
 
+        const lang = document.documentElement.lang || 'ar';
         const splitGraphemes = (text) => {
             if (typeof Intl !== 'undefined' && Intl.Segmenter) {
                 const segmenter = new Intl.Segmenter(lang, { granularity: 'grapheme' });
@@ -25,22 +29,36 @@ document.addEventListener('DOMContentLoaded', () => {
             return Array.from(text);
         };
 
-        const titleChars = splitGraphemes(fullTitle);
-        const highlightChars = splitGraphemes(rawHighlight);
-        const total = titleChars.length + highlightChars.length;
-        if (!total) return;
+        const phrases = parsedPhrases
+            .map((item) => {
+                const rawTitle = String(item?.title || '').trim();
+                const rawHighlight = String(item?.highlight || '').trim();
+                const fullTitle = rawHighlight ? `${rawTitle} ` : rawTitle;
+                const titleChars = splitGraphemes(fullTitle);
+                const highlightChars = splitGraphemes(rawHighlight);
+                return {
+                    titleChars,
+                    highlightChars,
+                    total: titleChars.length + highlightChars.length,
+                };
+            })
+            .filter((item) => item.total > 0);
+
+        if (!phrases.length) return;
 
         heading.classList.add('is-typing');
 
-        let index = 0;
+        let phraseIndex = 0;
+        let charIndex = 0;
         let deleting = false;
         let timer = null;
 
         const renderStep = () => {
-            const titleCount = Math.min(index, titleChars.length);
-            const highlightCount = Math.max(0, index - titleChars.length);
-            titleEl.textContent = titleChars.slice(0, titleCount).join('');
-            highlightEl.textContent = highlightChars.slice(0, highlightCount).join('');
+            const current = phrases[phraseIndex];
+            const titleCount = Math.min(charIndex, current.titleChars.length);
+            const highlightCount = Math.max(0, charIndex - current.titleChars.length);
+            titleEl.textContent = current.titleChars.slice(0, titleCount).join('');
+            highlightEl.textContent = current.highlightChars.slice(0, highlightCount).join('');
         };
 
         const tick = () => {
@@ -49,29 +67,32 @@ document.addEventListener('DOMContentLoaded', () => {
                 return;
             }
 
+            const current = phrases[phraseIndex];
+
             if (!deleting) {
-                index += 1;
+                charIndex += 1;
                 renderStep();
-                if (index >= total) {
+                if (charIndex >= current.total) {
                     deleting = true;
-                    timer = window.setTimeout(tick, 3600);
+                    timer = window.setTimeout(tick, 3000);
                     return;
                 }
-                timer = window.setTimeout(tick, 58);
+                timer = window.setTimeout(tick, 52);
             } else {
-                index -= 1;
+                charIndex -= 1;
                 renderStep();
-                if (index <= 0) {
+                if (charIndex <= 0) {
                     deleting = false;
-                    timer = window.setTimeout(tick, 450);
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                    timer = window.setTimeout(tick, 320);
                     return;
                 }
-                timer = window.setTimeout(tick, 30);
+                timer = window.setTimeout(tick, 26);
             }
         };
 
         renderStep();
-        timer = window.setTimeout(tick, 220);
+        timer = window.setTimeout(tick, 200);
 
         reducedMotion.addEventListener('change', (e) => {
             if (e.matches && timer) {

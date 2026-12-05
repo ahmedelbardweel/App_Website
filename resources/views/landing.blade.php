@@ -20,19 +20,35 @@
 <!-- 1. Hero (Full 100% Height: Headline Top, Gliding iPhones Middle, Copy & Store Buttons Bottom) -->
 <section class="ds-hero" id="download">
     <div class="container">
+        @php
+            $brandHighlight = $content['hero']['highlight'];
+            $heroPhrases = $isEn
+                ? [
+                    ['title' => $content['hero']['title'], 'highlight' => $brandHighlight],
+                    ['title' => 'Try outfits virtually before buying on', 'highlight' => $brandHighlight],
+                    ['title' => 'Shop local fashion stores easily on', 'highlight' => $brandHighlight],
+                    ['title' => 'Find your perfect fit and style with', 'highlight' => $brandHighlight],
+                ]
+                : [
+                    ['title' => $content['hero']['title'], 'highlight' => $brandHighlight],
+                    ['title' => 'جرّب ملابسك افتراضيًا قبل الشراء في', 'highlight' => $brandHighlight],
+                    ['title' => 'تسوّق أحدث الأزياء من متاجرك القريبة في', 'highlight' => $brandHighlight],
+                    ['title' => 'اختر مقاسك وإطلالتك بكل ثقة مع', 'highlight' => $brandHighlight],
+                ];
+            $longestPhrase = collect($heroPhrases)->sortByDesc(fn (array $p) => mb_strlen($p['title'].' '.$p['highlight']))->first();
+        @endphp
         <div class="hero-center hero-head">
             <h1
                 class="hero-typewriter"
                 data-typewriter
-                data-title="{{ $content['hero']['title'] }}"
-                data-highlight="{{ $content['hero']['highlight'] }}"
+                data-phrases="{{ json_encode($heroPhrases, JSON_UNESCAPED_UNICODE) }}"
             >
                 <span class="hero-typewriter-ghost">
-                    {{ $content['hero']['title'] }}
-                    <span class="text-primary">{{ $content['hero']['highlight'] }}</span>
+                    {{ $longestPhrase['title'] }}
+                    <span class="text-primary">{{ $longestPhrase['highlight'] }}</span>
                 </span>
                 <span class="hero-typewriter-live" aria-hidden="true">
-                    <span data-tw-title></span><span class="text-primary" data-tw-highlight></span><span class="type-caret"></span>
+                    <span data-tw-title></span><span class="text-primary" data-tw-highlight></span>
                 </span>
             </h1>
         </div>
