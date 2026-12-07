@@ -228,6 +228,57 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Snackbar notifications (e.g. unavailable download links)
+    const snackbar = document.querySelector('[data-snackbar]');
+    const snackbarText = snackbar?.querySelector('[data-snackbar-text]');
+    const snackbarClose = snackbar?.querySelector('[data-snackbar-close]');
+    if (snackbar && snackbarText) {
+        let hideTimer = null;
+        let finishTimer = null;
+
+        const hideSnackbar = () => {
+            window.clearTimeout(hideTimer);
+            window.clearTimeout(finishTimer);
+            snackbar.classList.remove('is-visible');
+            finishTimer = window.setTimeout(() => {
+                snackbar.hidden = true;
+            }, 220);
+        };
+
+        const showSnackbar = (message) => {
+            if (!message) {
+                return;
+            }
+            window.clearTimeout(hideTimer);
+            window.clearTimeout(finishTimer);
+            snackbarText.textContent = message;
+            snackbar.hidden = false;
+            snackbar.classList.remove('is-bump');
+            window.requestAnimationFrame(() => {
+                snackbar.classList.add('is-visible');
+                void snackbar.offsetWidth;
+                snackbar.classList.add('is-bump');
+            });
+            hideTimer = window.setTimeout(hideSnackbar, 4000);
+        };
+
+        document.querySelectorAll('[data-snackbar-trigger]').forEach((trigger) => {
+            trigger.addEventListener('click', () => {
+                showSnackbar(trigger.dataset.snackbarMessage || '');
+            });
+        });
+
+        if (snackbarClose) {
+            snackbarClose.addEventListener('click', hideSnackbar);
+        }
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && !snackbar.hidden) {
+                hideSnackbar();
+            }
+        });
+    }
+
     // Prevent double submit on forms
     document.querySelectorAll('[data-submit-form]').forEach((form) => {
         form.addEventListener('submit', () => {

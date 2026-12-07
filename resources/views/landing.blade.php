@@ -87,8 +87,13 @@
         <div class="hero-center">
             <p class="hero-lead">{{ $content['hero']['description'] }}</p>
 
+            @php
+                $appleUrl = trim((string) ($content['downloads']['apple_url'] ?? ''));
+                $googleUrl = trim((string) ($content['downloads']['google_url'] ?? ''));
+                $androidApkUrl = trim((string) ($content['downloads']['android_apk_url'] ?? ''));
+            @endphp
             <div class="store-row hero-stores">
-                @if(! empty($content['downloads']['apple_url']))
+                @if($appleUrl !== '')
                     <form method="POST" action="{{ route('download', 'apple') }}">@csrf
                         <button type="submit" class="store-pill">
                             <x-icon name="apple" variant="brand" size="22" />
@@ -96,13 +101,19 @@
                         </button>
                     </form>
                 @else
-                    <a class="store-pill" href="#download" aria-label="App Store">
+                    <button
+                        type="button"
+                        class="store-pill"
+                        data-snackbar-trigger
+                        data-snackbar-message="{{ $isEn ? 'App Store download will be available in your country soon.' : 'قريبًا سيتاح التنزيل عبر App Store في بلدك.' }}"
+                        aria-label="App Store"
+                    >
                         <x-icon name="apple" variant="brand" size="22" />
                         <b>App Store</b>
-                    </a>
+                    </button>
                 @endif
 
-                @if(! empty($content['downloads']['google_url']))
+                @if($googleUrl !== '')
                     <form method="POST" action="{{ route('download', 'google') }}">@csrf
                         <button type="submit" class="store-pill">
                             <x-icon name="google-play" variant="brand" size="20" />
@@ -110,13 +121,19 @@
                         </button>
                     </form>
                 @else
-                    <a class="store-pill" href="#download" aria-label="Google Play">
+                    <button
+                        type="button"
+                        class="store-pill"
+                        data-snackbar-trigger
+                        data-snackbar-message="{{ $isEn ? 'Google Play download will be available in your country soon.' : 'قريبًا سيتاح التنزيل عبر Google Play في بلدك.' }}"
+                        aria-label="Google Play"
+                    >
                         <x-icon name="google-play" variant="brand" size="20" />
                         <b>Google Play</b>
-                    </a>
+                    </button>
                 @endif
 
-                @if(! empty($content['downloads']['android_apk_url']))
+                @if($androidApkUrl !== '')
                     <form method="POST" action="{{ route('download', 'android_apk') }}">@csrf
                         <button type="submit" class="store-pill store-pill--apk">
                             <x-icon name="android" variant="brand" size="20" />
@@ -124,10 +141,16 @@
                         </button>
                     </form>
                 @else
-                    <a class="store-pill store-pill--apk" href="#download" aria-label="{{ $isEn ? 'Direct Android APK Download' : 'تنزيل مباشر للأندرويد APK' }}">
+                    <button
+                        type="button"
+                        class="store-pill store-pill--apk"
+                        data-snackbar-trigger
+                        data-snackbar-message="{{ $isEn ? 'Direct Android APK download will be available in your country soon.' : 'قريبًا سيتاح التنزيل المباشر (APK) في بلدك.' }}"
+                        aria-label="{{ $isEn ? 'Direct Android APK Download' : 'تنزيل مباشر للأندرويد APK' }}"
+                    >
                         <x-icon name="android" variant="brand" size="20" />
                         <b>{{ $isEn ? 'Android APK' : 'تنزيل مباشر APK' }}</b>
-                    </a>
+                    </button>
                 @endif
             </div>
         </div>

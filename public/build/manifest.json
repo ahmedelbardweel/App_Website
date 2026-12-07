@@ -16,7 +16,7 @@
     "src": "_zeyada-400-normal-CeS9YM0O.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BGx2Lk3r.css",
+    "file": "assets/app-D8TsNwJL.css",
     "name": "app",
     "names": [
       "app.css"
@@ -25,7 +25,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-BlpBiEQ5.js",
+    "file": "assets/app-BVnufzOT.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
